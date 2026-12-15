@@ -17,6 +17,9 @@ body.home-screen header{background:transparent;border:0;position:absolute;top:cl
 .episode-card .episode-label{margin-bottom:4px;color:#ffdc8d;font-size:.95rem}
 .episode-card h3{margin:0 0 7px;color:#fff0c7;font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.15;text-wrap:balance}
 .episode-card p,.episode-screen p{font-size:1rem}
+.episode-reason{margin:12px auto 0;padding-top:10px;border-top:1px solid #d2ae6c66;text-align:left}
+.episode-reason h4{margin:0 0 5px;color:#ffdc8d;font-size:1rem}
+.episode-reason p{margin:0;line-height:1.45}
 .episode-screen{background:#102641}
 .episode-screen video{display:block;width:min(940px,100%,112dvh);height:auto;max-height:58dvh;aspect-ratio:16/9;background:#080e18;border:1px solid #d2ae6c88;border-radius:8px;flex:none}
 .episode-screen video::cue{background:#080e18e6;color:#fffbec}
@@ -142,21 +145,22 @@ const episodeText={
 
 const worldGuide={
   ru:{
-    intro:'ASTROVERSE 1 — интерактивное обучающее путешествие по натальной астрологии и астропсихологии. Через истории героев и разбор натальных карт ты сможешь по-новому взглянуть на себя и окружающих, отталкиваясь от данных рождения.',
+    intro:'ASTROVERSE 1 — интерактивное обучающее путешествие по натальной астрологии и астропсихологии. Через истории героев ты научишься понимать, как проявляют себя планеты в знаках Зодиака, и сможешь толковать характер и психологию человека, основываясь на его натальной карте рождения.',
     birth:'Для полной натальной карты используют дату, точное время и место рождения.',
     chart:'Три основы натальной карты',
     planets:['Солнце','Луна','Меркурий','Венера','Марс','Юпитер','Сатурн','Уран','Нептун','Плутон'],
-    signText:'Двенадцать знаков, от Овна до Рыб, показывают, как проявляются качества планет.',
+    signText:'Эти знаки показывают, как проявляются качества планет.',
     aspectText:'Аспекты — угловые связи, по которым в астрологии толкуют взаимодействие планет.',
     aspects:'Соединение, тригон, секстиль, оппозиция и квадратура.',
     planetLabel:'Планеты', signLabel:'Знаки Зодиака', aspectLabel:'Аспекты',
     course:'Что изучаем в ASTROVERSE 1',
     courseText:'Планеты в знаках Зодиака, четыре стихии и три креста.',
+    sides:'У планеты в каждом знаке есть положительные и отрицательные проявления. В эпизодах показаны обе стороны.',
     order:'Сначала изучаем Солнце во всех 12 знаках, от Овна до Рыб. Затем проходим тот же круг с Луной, Меркурием, Венерой и остальными планетами по порядку. Так видно, как качества одной планеты проявляются по-разному в каждом знаке.',
     startReason:'Почему Солнце и Овен',
     reason:'Солнце знакомит нас с волей, чувством собственного «я» и стремлением проявить себя. Овен открывает зодиакальный круг. В первой истории мы увидим, как в нём проявляются смелость, инициативность и желание быть первым.',
     how:'Как учиться',
-    steps:['На карте нажми на стихию или крест, чтобы прочитать пояснение.', 'Войди в Овен и посмотри, что решает Солнце и к чему приводит его выбор.', 'Когда появятся задания, проверь понимание на сценах и жизненных ситуациях. Ответ можно исправить без штрафа.'],
+    steps:['На карте нажми на стихию или крест, чтобы прочитать пояснение.', 'Войди в Овен и посмотри, что решает Солнце и к чему приводит его выбор.', 'Когда появятся задания, проверь понимание на сценах и жизненных ситуациях. Ответ можно исправлять.'],
     available:'Сейчас доступны карта, Атлас и черновой фильм «Солнце в Овне: Цена первенства». Следующие фильмы и задания в разработке.',
     mapHelp:'Нажми на стихию или крест, чтобы узнать его свойства и увидеть относящиеся к нему знаки.',
     groupElements:'Стихии', groupModes:'Кресты',
@@ -169,21 +173,22 @@ const worldGuide={
     ending:'В Овне мне легко сделать первый шаг. Но мне следует учиться выбирать, куда направить эту смелость.'
   },
   en:{
-    intro:'ASTROVERSE 1 is an interactive learning journey through natal astrology and astrological psychology. Through character stories and natal-chart interpretation, you can explore new ways of thinking about yourself and others, starting with birth information.',
+    intro:'ASTROVERSE 1 is an interactive learning journey through natal astrology and astrological psychology. Through the characters’ stories, you’ll learn how planets express themselves in the zodiac signs and how to interpret someone’s character and psychology through their natal chart.',
     birth:'A full natal chart uses your date, exact time, and place of birth.',
     chart:'Three building blocks of a natal chart',
     planets:['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'],
-    signText:'The twelve signs, from Aries to Pisces, show how planetary qualities are expressed.',
+    signText:'These signs show how planetary qualities are expressed.',
     aspectText:'Aspects are angles astrologers use to interpret how planets interact.',
     aspects:'Conjunction, trine, sextile, opposition, and square.',
     planetLabel:'Planets', signLabel:'Zodiac signs', aspectLabel:'Aspects',
     course:'What you’ll learn in ASTROVERSE 1',
     courseText:'Planets in the zodiac signs, the four elements, and the three modalities.',
+    sides:'A planet can express both positive and negative qualities in each sign. The episodes show both sides.',
     order:'We start with the Sun in all 12 signs, from Aries to Pisces. Then we follow the same route with the Moon, Mercury, Venus, and the remaining planets in order. This lets you compare how one planet’s qualities come through in each sign.',
     startReason:'Why start with the Sun and Aries?',
     reason:'The Sun introduces willpower, our sense of self, and the desire to express who we are. Aries opens the zodiac wheel. The first story explores courage, initiative, and the drive to be first.',
     how:'How to learn',
-    steps:['On the map, select an element or modality to see what it means.', 'Enter Aries and watch what the Sun decides and what follows.', 'When activities become available, try applying what you learned to scenes and everyday situations. You can try again without a penalty.'],
+    steps:['On the map, select an element or modality to see what it means.', 'Enter Aries and watch what the Sun decides and what follows.', 'When activities become available, try applying what you learned to scenes and everyday situations. You can revise your answer.'],
     available:'The map, Atlas, and a rough cut of Sun in Aries: The Price of Being First are available now. Later films and activities are in development.',
     mapHelp:'Select an element or modality to learn what it means and see which signs belong to it.',
     groupElements:'Elements', groupModes:'Modalities',
@@ -214,11 +219,10 @@ function renderHome(t){
     <div class="home-guide">
       <section><h2>${g.chart}</h2><dl class="chart-parts">
         <dt>${g.planetLabel}</dt><dd>${g.planets.join(', ')}.</dd>
-        <dt>${g.signLabel}</dt><dd>${g.signText}</dd>
+        <dt>${g.signLabel}</dt><dd>${t.names.join(', ')}.</dd><dd>${g.signText}</dd>
         <dt>${g.aspectLabel}</dt><dd>${g.aspectText} ${g.aspects}</dd>
       </dl><p class="birth-note">${g.birth}</p></section>
-      <section><h2>${g.course}</h2><p>${g.courseText}</p><p>${g.order}</p>
-        <h2>${g.startReason}</h2><p>${g.reason}</p></section>
+      <section><h2>${g.course}</h2><p>${g.courseText}</p><p>${g.sides}</p><p>${g.order}</p></section>
     </div>
     <section class="home-closing text-surface"><h2>${g.how}</h2>
       <ol>${g.steps.map(step=>`<li>${step}</li>`).join('')}</ol>
@@ -351,6 +355,7 @@ function initEpisode(){
       <p class="episode-label">${text.first}</p>
       <h3 id="episode-card-title">${t.episode}</h3>
       <p>${text.premise}</p>
+      <div class="episode-reason"><h4>${worldGuide[lang].startReason}</h4><p>${worldGuide[lang].reason}</p></div>
     </section>
     <div class="actions"><button onclick="go(1)">${t.back}</button><button class="primary" onclick="go(3)">${t.next}</button></div>`;
 }
