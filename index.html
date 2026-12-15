@@ -22,7 +22,8 @@ body.home-screen header{background:transparent;border:0;position:absolute;top:cl
 .episode-reason p{margin:0;line-height:1.45}
 .episode-screen{background:#102641}
 .episode-screen video{display:block;width:min(940px,100%,112dvh);height:auto;max-height:58dvh;aspect-ratio:16/9;background:#080e18;border:1px solid #d2ae6c88;border-radius:8px;flex:none}
-.episode-screen video::cue{background:#080e18e6;color:#fffbec}
+@font-face{font-family:Manrope;src:url("manrope-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+.episode-screen video::cue{font-family:Manrope,"Segoe UI",sans-serif;font-weight:400;color:#fffaf0;background:rgba(9,14,22,.48);text-shadow:0 1px 3px #000}
 .episode-details{width:min(720px,100%);text-align:left;font-size:.95rem;flex:none;padding:5px 8px}
 .episode-details summary{cursor:pointer;color:#ffdc8d}
 .episode-details p{margin:6px 0}
@@ -89,7 +90,6 @@ body.atlas-screen{background:radial-gradient(ellipse at top,#213d5d,#0a172a 75%)
 .atlas-card button{justify-self:start;margin:5px 0 0;padding:5px 8px;font-size:.86rem}
 .atlas-status{font-size:.86rem;color:#c6d6e5;margin-top:5px}
 .e0{--element:#ffb36b}.e1{--element:#bce5a2}.e2{--element:#e1e9ff}.e3{--element:#91dfff}
-.episode-screen video::cue{color:#fff;background:#08121f;text-shadow:none}
 .episode-screen .episode-language,.episode-ending{background:#0b1c31;color:#fff4dc;border:1px solid #a68b58;border-radius:8px;padding:7px 12px}
 @media(max-width:760px){.atlas-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.atlas-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.map-topic-groups{gap:7px 10px}.home-guide{grid-template-columns:1fr}}
@@ -298,14 +298,14 @@ function renderEpisode(t){
   const text=episodeText[lang];
   return `<h2 tabindex="-1" id="story-title">${t.episode}</h2>
     <video id="episode-video" controls playsinline preload="metadata" poster="aries-kingdom.jpg" aria-labelledby="story-title">
-      <source src="sun-in-aries.mp4" type="video/mp4">
-      <track kind="subtitles" label="Русский" srclang="ru" src="sun-in-aries.ru.vtt">
-      <track kind="subtitles" label="English" srclang="en" src="sun-in-aries.en.vtt">
-      <a href="sun-in-aries.mp4">${text.download}</a>
+      <source src="sun-in-aries.mp4?v=sun-voice-manrope" type="video/mp4">
+      <track kind="subtitles" label="Русский" srclang="ru" src="sun-in-aries.ru.vtt?v=sun-voice-manrope">
+      <track kind="subtitles" label="English" srclang="en" src="sun-in-aries.en.vtt?v=sun-voice-manrope">
+      <a href="sun-in-aries.mp4?v=sun-voice-manrope">${text.download}</a>
     </video>
     <p class="episode-language">${text.audioLanguage}</p>
     <div class="episode-ending" id="episode-ending" hidden><p>${worldGuide[lang].ending}</p></div>
-    <p class="video-error" id="episode-error" role="status" hidden>${text.broken} <a href="sun-in-aries.mp4">${text.download}</a></p>
+    <p class="video-error" id="episode-error" role="status" hidden>${text.broken} <a href="sun-in-aries.mp4?v=sun-voice-manrope">${text.download}</a></p>
     <div class="actions"><button onclick="go(2)">${t.back}</button><button onclick="go(0)">${t.home}</button></div>
     <details class="episode-details"><summary>${text.details}</summary>
       <p>${text.roles}</p>
