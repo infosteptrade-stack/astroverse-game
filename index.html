@@ -42,6 +42,54 @@ body.home-screen main{justify-content:safe center;padding:8px 16px 22px}
 .home-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:12px 0}
 .home-actions button,.home-actions button.atlas{margin:0;width:auto;min-height:44px;min-width:180px;padding:8px 16px;font-size:.95rem}
 @media(max-width:640px){.home-guide{grid-template-columns:minmax(0,1fr);gap:10px}.home-guide section{padding:12px 14px}.home-panel h1{font-size:clamp(34px,10vw,62px)}}
+.text-surface{background:#0b1c31;color:#f9f0dd;border:1px solid #a68b58;border-radius:12px}
+.text-surface h2{color:#ffe0a2}
+body.home-screen main,body.map-screen main,body.atlas-screen main{justify-content:safe center}
+.home-panel .home-opening{padding:16px 18px}
+.home-opening p,.home-closing p{max-width:71ch;margin:10px auto;font-size:1.04rem;font-style:normal;text-shadow:none;color:inherit}
+.home-opening h1{color:#ffdc91;text-shadow:none}
+.home-opening .home-actions{margin-bottom:3px}
+.home-panel .home-guide{margin:12px 0}
+.home-guide section{background:#0b1c31}
+.chart-parts{margin:0;font-size:1rem;line-height:1.42}
+.chart-parts dt{margin-top:8px;font-weight:bold;color:#ffdd94}
+.chart-parts dd{margin:2px 0 0}
+.home-guide p+p,.home-guide .birth-note{margin-top:9px}
+.home-closing{text-align:left;padding:14px 18px}
+.home-closing ol{max-width:70ch;padding-left:22px;margin:9px 0;line-height:1.46}
+.home-closing p{margin:8px 0 0}
+body.map-screen .art-map{flex:none;width:min(100%,1040px,106dvh);height:auto;aspect-ratio:1648/928}
+.map-teaching{width:min(920px,100%);padding:10px 14px;flex:none}
+.map-teaching p{font-size:.98rem}
+.map-teaching p+p{margin-top:6px;color:#ffe0a2}
+.map-topic-groups{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-top:8px}
+.map-topic-groups h3{margin:0 0 4px;font-size:1rem}
+.map-topic-groups section>div{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.map-topic{min-height:36px;font-size:.92rem;padding:5px 9px}
+#map-reset{margin-top:7px}.map-topic[aria-pressed=true]{background:#e8bc65;color:#102641}
+#map-lesson{width:min(480px,calc(100% - 32px));padding:20px;text-align:left;background:#0b1c31;color:#f9f0dd;border:1px solid #d2ae6c;border-radius:12px}
+#map-lesson::backdrop{background:#060d19aa}
+#map-lesson h3{color:#ffdd94;font-size:1.35rem;margin:0 0 9px}
+#map-lesson p{font-size:1.05rem;margin:0 0 12px}
+#map-lesson form{display:flex;justify-content:flex-end}
+body.atlas-screen{background:radial-gradient(ellipse at top,#213d5d,#0a172a 75%)}
+.kingdom-atlas{width:min(1040px,100%);padding:8px 0 16px}
+.atlas-heading{padding:12px 16px}
+.atlas-heading p{margin:6px auto 0;color:#f9f0dd;font-size:1rem}
+.atlas-cards{list-style:none;padding:0;margin:13px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.atlas-card{position:relative;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:center;text-align:left;padding:12px;background:#0d2138;border:1px solid #ac925780;border-radius:10px;color:#f9f0dd;min-height:105px}
+.atlas-card:first-child{border-color:#f5c46b;background:#242a38 url(aries-kingdom.jpg) right 46%/cover}.atlas-card:first-child{background-image:linear-gradient(90deg,#181e2af7 0%,#181e2aef 53%,#181e2a42 100%),url(aries-kingdom.jpg)}
+.atlas-glyph{grid-row:span 2;color:var(--element);font:1.8rem/1 "DejaVu Sans","Segoe UI Symbol",sans-serif;font-variant-emoji:text}
+.atlas-card h3{margin:0;color:#fff4d9;font-size:1.13rem}
+.atlas-card p{color:#f5e1b5;font-size:.86rem}
+.atlas-card button,.atlas-status{grid-column:1/-1}
+.atlas-card button{justify-self:start;margin:5px 0 0;padding:5px 8px;font-size:.86rem}
+.atlas-status{font-size:.86rem;color:#c6d6e5;margin-top:5px}
+.e0{--element:#ffb36b}.e1{--element:#bce5a2}.e2{--element:#e1e9ff}.e3{--element:#91dfff}
+.episode-screen video::cue{color:#fff;background:#08121f;text-shadow:none}
+.episode-screen .episode-language,.episode-ending{background:#0b1c31;color:#fff4dc;border:1px solid #a68b58;border-radius:8px;padding:7px 12px}
+@media(max-width:760px){.atlas-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.atlas-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.map-topic-groups{gap:7px 10px}.home-guide{grid-template-columns:1fr}}
 </style></head><body><header><strong>ASTROVERSE</strong><div><button id="ru" onclick="language('ru')">RU</button> <button id="en" onclick="language('en')">EN</button> <button id="sound" onclick="toggleSetting('sound')">♪</button><button id="voice" onclick="toggleSetting('voice')">🔊</button><button id="captions" onclick="toggleSetting('captions')">CC</button><button id="full" onclick="fullscreen()">⛶</button></div></header><main id="app"></main><script>
 const data={ru:{sub:'ДВЕНАДЦАТЬ КОРОЛЕВСТВ',tag:'Интерактивное кинематографическое путешествие по двенадцати королевствам Зодиака',atlas:'Атлас королевств',soon:'В разработке',start:'Начать путешествие',map:'Зодиакальный круг',intro:'Зодиак состоит из двенадцати знаков. Каждый занимает 30° полного круга. В ASTROVERSE каждый знак представлен королевством. Планеты сохраняют свою природу, но проявляют её по-разному в каждом знаке.',enter:'Войти в Овен',kingdom:'Цитадель Первого Пламени',aries:'Овен — первый знак тропического Зодиака. Кардинальный огонь. Его управитель — Марс.',next:'Смотреть историю',episode:'Солнце в Овне: Цена первенства',back:'Назад',home:'На главную',note:'ASTROVERSE 0.6 · Прототип',names:['Овен','Телец','Близнецы','Рак','Лев','Дева','Весы','Скорпион','Стрелец','Козерог','Водолей','Рыбы']},en:{sub:'THE TWELVE KINGDOMS',tag:'An interactive cinematic journey through the twelve kingdoms of the Zodiac',atlas:'Kingdom Atlas',soon:'In development',start:'Begin journey',map:'The Zodiac Wheel',intro:'The zodiac consists of twelve signs, each spanning 30° of the full circle. In ASTROVERSE, each sign is represented by a kingdom. Planets retain their own nature but express it differently in each sign.',enter:'Enter Aries',kingdom:'Citadel of the First Flame',aries:'Aries is the first sign of the tropical zodiac. Cardinal fire. Its ruler is Mars.',next:'Watch the story',episode:'Sun in Aries: The Price of Being First',back:'Back',home:'Home',note:'ASTROVERSE 0.6 · Prototype',names:['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces']}};
 let lang='ru',page=0,timer;try{if(data[localStorage.getItem('astro-lang')])lang=localStorage.getItem('astro-lang')}catch(e){}const app=document.getElementById('app');async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert(lang==='ru'?'Полноэкранный режим недоступен в этом браузере.':'Fullscreen is unavailable in this browser.')}catch(e){alert(lang==='ru'?'Не удалось включить полноэкранный режим.':'Could not enter fullscreen.')}}function language(l){
@@ -62,7 +110,7 @@ let lang='ru',page=0,timer;try{if(data[localStorage.getItem('astro-lang')])lang=
     if(nextVideo.readyState)restorePlayback();
     else nextVideo.addEventListener('loadedmetadata',restorePlayback,{once:true});
   }
-}function go(n){clearTimeout(timer);introRunning=false;selected=-1;page=n;render();document.getElementById('story-title')?.focus()}function wheel(){let s='<svg viewBox="0 0 400 400" role="img" aria-label="'+data[lang].map+'">';const glyphs=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];const p=(r,a)=>[200+r*Math.cos(a*Math.PI/180),200+r*Math.sin(a*Math.PI/180)].join(',');for(let i=0;i<12;i++){let a=-105-i*30,b=a+30,m=a+15;s+=`<path class="sector ${i===0?'active':''}" d="M ${p(185,a)} A 185 185 0 0 1 ${p(185,b)} L ${p(79,b)} A 79 79 0 0 0 ${p(79,a)} Z"/><text class="symbol" x="${200+150*Math.cos(m*Math.PI/180)}" y="${207+150*Math.sin(m*Math.PI/180)}" text-anchor="middle">${glyphs[i]}&#xfe0e;</text><text class="name" x="${200+113*Math.cos(m*Math.PI/180)}" y="${204+113*Math.sin(m*Math.PI/180)}" text-anchor="middle">${data[lang].names[i]}</text>`}return s+'<circle cx="200" cy="200" r="72" fill="#10111e" stroke="#b99761"/><text x="200" y="194" fill="#d2ae6c" text-anchor="middle" font-size="25">360°</text><text x="200" y="218" fill="#d2ae6c" text-anchor="middle" font-size="14">12 × 30°</text></svg>'}function artWheel(){const t=data[lang];let labels='';for(let i=0;i<12;i++){const a=(-90-i*30)*Math.PI/180;const x=820+315*Math.cos(a),y=450+285*Math.sin(a);const w=Math.max(100,t.names[i].length*16+20);labels+=`<g class="sign-label" style="--delay:${i*0.16}s"><rect x="${x-w/2}" y="${y-22}" width="${w}" height="38" rx="8" fill="#102641" fill-opacity=".94" stroke="#e8bc65" stroke-width="2"/><text class="art-label" x="${x}" y="${y+7}" text-anchor="middle">${t.names[i]}</text></g>`}return `<div class="art-layer"><img src="zodiac-wheel.jpg" alt="${t.map}"><svg viewBox="0 0 1648 928" aria-hidden="true"><path class="art-glow" d="M 682 40 Q 820 0 960 40 L 865 312 Q 820 300 775 312 Z"/><text class="art-center" x="820" y="410" text-anchor="middle">360°</text><text class="art-center" x="820" y="505" text-anchor="middle">12 × 30°</text>${labels}</svg></div>`}const elementNames={ru:['Огонь','Земля','Воздух','Вода'],en:['Fire','Earth','Air','Water']};let selected=-1,seen=false,introRunning=false;const settings={sound:true,voice:true,captions:true};try{Object.assign(settings,JSON.parse(localStorage.getItem('astro-settings')||'{}'));seen=localStorage.getItem('astro-intro-seen')==='1'}catch(e){}function toggleSetting(k){settings[k]=!settings[k];try{localStorage.setItem('astro-settings',JSON.stringify(settings))}catch(e){}updateControls();applyEpisodeSettings()}function updateControls(){for(const k of Object.keys(settings)){const b=document.getElementById(k);b.setAttribute('aria-pressed',String(settings[k]));const names={ru:{sound:'Музыка',voice:'Голоса',captions:'Субтитры'},en:{sound:'Music',voice:'Voices',captions:'Captions'}};b.title=names[lang][k]+(settings[k]?(lang==='ru'?' — вкл.':' — on'):(lang==='ru'?' — выкл.':' — off'));b.setAttribute('aria-label',b.title)}for(const [id,title] of [['ru','Русский язык'],['en','English'],['full',lang==='ru'?'Полноэкранный режим':'Fullscreen']]){document.getElementById(id).title=title;document.getElementById(id).setAttribute('aria-label',title)}}function elements(){return elementNames[lang].map((n,i)=>`<button class="element e${i}" aria-pressed="${selected===i}" onclick="selectElement(${i})">${['🔥','🌿','☁','💧'][i]} ${n}</button>`).join('')}function selectElement(i){selected=selected===i?-1:i;document.querySelectorAll('.sign-label').forEach((g,j)=>{g.classList.toggle('dim',selected!==-1&&j%4!==selected);g.classList.toggle('lit',selected===j%4)});document.querySelectorAll('.element').forEach((b,j)=>b.setAttribute('aria-pressed',String(selected===j)))}function finishIntro(){introRunning=false;seen=true;try{localStorage.setItem('astro-intro-seen','1')}catch(e){}document.querySelectorAll('.sign-label').forEach(g=>g.classList.remove('reveal'));const b=document.getElementById('replay');if(b)b.textContent=lang==='ru'?'Повторить вступление':'Replay intro'}function replayIntro(){if(introRunning){finishIntro();return}introRunning=true;const b=document.getElementById('replay');b.textContent=lang==='ru'?'Пропустить вступление':'Skip intro';document.querySelectorAll('.sign-label').forEach(g=>{g.classList.remove('reveal');void g.getBoundingClientRect();g.classList.add('reveal')});const last=document.querySelector('.sign-label:last-child');if(last)last.addEventListener('animationend',finishIntro,{once:true});if(matchMedia('(prefers-reduced-motion: reduce)').matches)finishIntro()}function enter(){
+}function go(n){clearTimeout(timer);introRunning=false;selected=null;page=n;render();document.getElementById('story-title')?.focus()}function artWheel(){const t=data[lang];let labels='';for(let i=0;i<12;i++){const a=(-90-i*30)*Math.PI/180;const x=820+315*Math.cos(a),y=450+285*Math.sin(a);const w=Math.max(100,t.names[i].length*16+20);labels+=`<g class="sign-label" style="--delay:${i*0.16}s"><rect x="${x-w/2}" y="${y-22}" width="${w}" height="38" rx="8" fill="#102641" fill-opacity=".94" stroke="#e8bc65" stroke-width="2"/><text class="art-label" x="${x}" y="${y+7}" text-anchor="middle">${t.names[i]}</text></g>`}return `<div class="art-layer"><img src="zodiac-wheel.jpg" alt="${t.map}"><svg viewBox="0 0 1648 928" aria-hidden="true"><path class="art-glow" d="M 682 40 Q 820 0 960 40 L 865 312 Q 820 300 775 312 Z"/><text class="art-center" x="820" y="410" text-anchor="middle">360°</text><text class="art-center" x="820" y="505" text-anchor="middle">12 × 30°</text>${labels}</svg></div>`}const elementNames={ru:['Огонь','Земля','Воздух','Вода'],en:['Fire','Earth','Air','Water']};let selected=null,seen=false,introRunning=false;const settings={sound:true,voice:true,captions:true};try{Object.assign(settings,JSON.parse(localStorage.getItem('astro-settings')||'{}'));seen=localStorage.getItem('astro-intro-seen')==='1'}catch(e){}function toggleSetting(k){settings[k]=!settings[k];try{localStorage.setItem('astro-settings',JSON.stringify(settings))}catch(e){}updateControls();applyEpisodeSettings()}function updateControls(){for(const k of Object.keys(settings)){const b=document.getElementById(k);b.setAttribute('aria-pressed',String(settings[k]));const names={ru:{sound:'Музыка',voice:'Голоса',captions:'Субтитры'},en:{sound:'Music',voice:'Voices',captions:'Captions'}};b.title=names[lang][k]+(settings[k]?(lang==='ru'?' — вкл.':' — on'):(lang==='ru'?' — выкл.':' — off'));b.setAttribute('aria-label',b.title)}for(const [id,title] of [['ru','Русский язык'],['en','English'],['full',lang==='ru'?'Полноэкранный режим':'Fullscreen']]){document.getElementById(id).title=title;document.getElementById(id).setAttribute('aria-label',title)}}function finishIntro(){introRunning=false;seen=true;try{localStorage.setItem('astro-intro-seen','1')}catch(e){}document.querySelectorAll('.sign-label').forEach(g=>g.classList.remove('reveal'));const b=document.getElementById('replay');if(b)b.textContent=lang==='ru'?'Повторить вступление':'Replay intro'}function replayIntro(){if(introRunning){finishIntro();return}introRunning=true;const b=document.getElementById('replay');b.textContent=lang==='ru'?'Пропустить вступление':'Skip intro';document.querySelectorAll('.sign-label').forEach(g=>{g.classList.remove('reveal');void g.getBoundingClientRect();g.classList.add('reveal')});const last=document.querySelector('.sign-label:last-child');if(last)last.addEventListener('animationend',finishIntro,{once:true});if(matchMedia('(prefers-reduced-motion: reduce)').matches)finishIntro()}function enter(){
   const button=document.getElementById('enter');
   if(button.disabled)return;
   document.getElementById('wheel').classList.add('zoom');
@@ -79,7 +127,7 @@ const episodeText={
     details:'О героях и музыке',
     music:'Музыка', fire:'Звук огня', edited:'Смонтированный фрагмент',
     broken:'Видео не загрузилось.', download:'Открыть файл эпизода',
-    audioLanguage:'Русская озвучка'
+    audioLanguage:'Русская озвучка вступительной реплики. Пояснения Солнца к сценам — в субтитрах.'
   },
   en:{
     first:'First story',
@@ -88,64 +136,157 @@ const episodeText={
     details:'Characters and music',
     music:'Music', fire:'Fire ambience', edited:'Edited excerpt',
     broken:'The video could not load.', download:'Open the episode file',
-    audioLanguage:'Russian audio · English subtitles'
+    audioLanguage:'Opening dialogue in Russian. The Sun’s scene notes are available in English subtitles.'
   }
 };
 
-const onboarding={
+const worldGuide={
   ru:{
-    intro:'ASTROVERSE — интерактивное путешествие для тех, кто знакомится с астрологией. В этом мире знаки Зодиака стали королевствами, а планеты — героями коротких фильмов.',
-    rulesTitle:'Как устроен этот мир',
-    rules:'Планета показывает, что в человеке проявляется. Знак подсказывает, как это происходит. Одна и та же планета ведёт себя по-разному в разных королевствах.',
-    learnTitle:'Как проходить истории',
-    steps:[
-      'Открой карту и выбери королевство.',
-      'Посмотри фильм. Заметь, чего хочет герой, какой выбор он делает и к чему это приводит.',
-      'После фильма попробуй задания: объясни выбор героя и примени то, что заметил, в жизненной ситуации. Ошибки можно исправлять без штрафа.'
-    ],
-    firstTitle:'Почему Солнце и Овен',
-    sun:'Начинаем с Солнца, чтобы увидеть, как в астрологии проявляются воля, чувство собственного «я» и желание быть собой.',
-    aries:'Овен открывает зодиакальный круг. В первом фильме ты увидишь, как в Овне солнечная воля проявляется через смелость, инициативу и желание прийти первым.',
-    laterTitle:'Что будет дальше',
-    later:'В следующих историях появятся другие планеты в Овне и в других знаках. Так можно будет сравнить, как одна планета меняется от знака к знаку и как разные планеты ведут себя в одном королевстве.',
-    available:'Сейчас доступны карта и черновой монтаж «Солнце в Овне: Цена первенства». Задания и следующие истории в разработке.'
+    intro:'ASTROVERSE 1 — интерактивное обучающее путешествие по натальной астрологии и астропсихологии. Через истории героев и разбор натальных карт ты сможешь по-новому взглянуть на себя и окружающих, отталкиваясь от данных рождения.',
+    birth:'Для полной натальной карты используют дату, точное время и место рождения.',
+    chart:'Три основы натальной карты',
+    planets:['Солнце','Луна','Меркурий','Венера','Марс','Юпитер','Сатурн','Уран','Нептун','Плутон'],
+    signText:'Двенадцать знаков, от Овна до Рыб, показывают, как проявляются качества планет.',
+    aspectText:'Аспекты — угловые связи, по которым в астрологии толкуют взаимодействие планет.',
+    aspects:'Соединение, тригон, секстиль, оппозиция и квадратура.',
+    planetLabel:'Планеты', signLabel:'Знаки Зодиака', aspectLabel:'Аспекты',
+    course:'Что изучаем в ASTROVERSE 1',
+    courseText:'Планеты в знаках Зодиака, четыре стихии и три креста.',
+    order:'Сначала изучаем Солнце во всех 12 знаках, от Овна до Рыб. Затем проходим тот же круг с Луной, Меркурием, Венерой и остальными планетами по порядку. Так видно, как качества одной планеты проявляются по-разному в каждом знаке.',
+    startReason:'Почему Солнце и Овен',
+    reason:'Солнце знакомит нас с волей, чувством собственного «я» и стремлением проявить себя. Овен открывает зодиакальный круг. В первой истории мы увидим, как в нём проявляются смелость, инициативность и желание быть первым.',
+    how:'Как учиться',
+    steps:['На карте нажми на стихию или крест, чтобы прочитать пояснение.', 'Войди в Овен и посмотри, что решает Солнце и к чему приводит его выбор.', 'Когда появятся задания, проверь понимание на сценах и жизненных ситуациях. Ответ можно исправить без штрафа.'],
+    available:'Сейчас доступны карта, Атлас и черновой фильм «Солнце в Овне: Цена первенства». Следующие фильмы и задания в разработке.',
+    mapHelp:'Нажми на стихию или крест, чтобы узнать его свойства и увидеть относящиеся к нему знаки.',
+    groupElements:'Стихии', groupModes:'Кресты',
+    modes:['Кардинальный','Фиксированный','Мутабельный'],
+    elementNotes:['Огонь связан с энергией, вдохновением и действием. Огненные знаки быстро загораются идеей и дают ей ход.','Земля связана с практичностью, устойчивостью и осязаемым результатом. Земные знаки ищут опору и проверяют идеи на деле.','Воздух связан с мышлением, общением и обменом идеями. Воздушные знаки ищут связи и рассматривают разные точки зрения.','Вода связана с чувствами, восприимчивостью и внутренним опытом. Водные знаки обращают внимание на переживания и эмоциональные связи.'],
+    modeNotes:['Кардинальные знаки открывают сезоны. Их способ действия — проявлять инициативу и начинать новое.','Фиксированные знаки приходятся на середину сезонов. Их способ действия — удерживать направление и закреплять начатое.','Мутабельные, или изменчивые, знаки завершают сезоны. Их способ действия — приспосабливаться и готовить переход к новому.'],
+    includes:'Знаки', close:'Закрыть', reset:'Показать все знаки',
+    atlasIntro:'Двенадцать королевств в порядке Зодиака. У каждого знака есть стихия и крест.',
+    filmReady:'Фильм доступен', later:'История готовится', toMap:'К карте',
+    ending:'В Овне мне легко сделать первый шаг. Я научился выбирать, куда направить эту смелость.'
   },
   en:{
-    intro:'ASTROVERSE is an interactive journey for people new to astrology. The zodiac signs are kingdoms, and the planets are characters in short films.',
-    rulesTitle:'How this world works',
-    rules:'A planet shows what part of a person is being expressed. A sign shows how it comes through. The same planet acts differently in different kingdoms.',
-    learnTitle:'How to follow a story',
-    steps:[
-      'Open the map and choose a kingdom.',
-      'Watch the film. Notice what the character wants, what they choose to do, and what happens as a result.',
-      'After the film, try the activities: explain the character’s choice and apply what you noticed to an everyday situation. You can try again without a penalty.'
-    ],
-    firstTitle:'Why start with the Sun and Aries?',
-    sun:'We start with the Sun to see how astrology describes willpower, our sense of self, and the desire to express who we are.',
-    aries:'Aries opens the zodiac wheel. In the first film, you’ll see how the Sun expresses its will in Aries through courage, initiative, and the drive to be first.',
-    laterTitle:'What comes next',
-    later:'Later stories will follow other planets in Aries and in other signs. You’ll be able to compare how a planet changes from sign to sign and how different planets act in the same kingdom.',
-    available:'The map and a rough cut of Sun in Aries: The Price of Being First are available now. Activities and later stories are in development.'
+    intro:'ASTROVERSE 1 is an interactive learning journey through natal astrology and astrological psychology. Through character stories and natal-chart interpretation, you can explore new ways of thinking about yourself and others, starting with birth information.',
+    birth:'A full natal chart uses your date, exact time, and place of birth.',
+    chart:'Three building blocks of a natal chart',
+    planets:['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'],
+    signText:'The twelve signs, from Aries to Pisces, show how planetary qualities are expressed.',
+    aspectText:'Aspects are angles astrologers use to interpret how planets interact.',
+    aspects:'Conjunction, trine, sextile, opposition, and square.',
+    planetLabel:'Planets', signLabel:'Zodiac signs', aspectLabel:'Aspects',
+    course:'What you’ll learn in ASTROVERSE 1',
+    courseText:'Planets in the zodiac signs, the four elements, and the three modalities.',
+    order:'We start with the Sun in all 12 signs, from Aries to Pisces. Then we follow the same route with the Moon, Mercury, Venus, and the remaining planets in order. This lets you compare how one planet’s qualities come through in each sign.',
+    startReason:'Why start with the Sun and Aries?',
+    reason:'The Sun introduces willpower, our sense of self, and the desire to express who we are. Aries opens the zodiac wheel. The first story explores courage, initiative, and the drive to be first.',
+    how:'How to learn',
+    steps:['On the map, select an element or modality to see what it means.', 'Enter Aries and watch what the Sun decides and what follows.', 'When activities become available, try applying what you learned to scenes and everyday situations. You can try again without a penalty.'],
+    available:'The map, Atlas, and a rough cut of Sun in Aries: The Price of Being First are available now. Later films and activities are in development.',
+    mapHelp:'Select an element or modality to learn what it means and see which signs belong to it.',
+    groupElements:'Elements', groupModes:'Modalities',
+    modes:['Cardinal','Fixed','Mutable'],
+    elementNotes:['Fire is associated with energy, inspiration, and action. Fire signs readily get excited by an idea and act on it.','Earth is associated with practicality, stability, and tangible results. Earth signs look for firm footing and test ideas in practice.','Air is associated with thought, communication, and exchanging ideas. Air signs look for connections and explore different perspectives.','Water is associated with feeling, receptivity, and inner experience. Water signs pay attention to emotions and emotional bonds.'],
+    modeNotes:['Cardinal signs open the seasons. Their approach is to take initiative and start things.','Fixed signs mark the middle of the seasons. Their approach is to hold a direction and build on what has begun.','Mutable signs close the seasons. Their approach is to adapt and prepare for the next transition.'],
+    includes:'Signs', close:'Close', reset:'Show all signs',
+    atlasIntro:'The twelve kingdoms in zodiac order. Each sign has an element and a modality.',
+    filmReady:'Film available', later:'Story in development', toMap:'Open map',
+    ending:'In Aries, taking the first step comes easily to me. I’ve learned to choose where to direct that courage.'
   }
 };
 
+const zodiacGlyphs=Array.from('♈♉♊♋♌♍♎♏♐♑♒♓');
+const elementGlyphs=['🔥','🌿','☁','💧'];
+
 function renderHome(t){
-  const guide=onboarding[lang];
+  const g=worldGuide[lang];
   return `<section class="home-panel" aria-labelledby="home-title">
-    <h1 id="home-title">ASTROVERSE</h1>
-    <small>${t.sub}</small>
-    <p class="home-intro">${guide.intro}</p>
+    <div class="home-opening text-surface">
+      <h1 id="home-title">ASTROVERSE 1</h1>
+      <p>${g.intro}</p>
+      <div class="home-actions">
+        <button onclick="go(1)">${t.start}</button>
+        <button class="atlas" onclick="go(4)">${t.atlas}</button>
+      </div>
+    </div>
     <div class="home-guide">
-      <section><h2>${guide.rulesTitle}</h2><p>${guide.rules}</p>
-        <h2>${guide.firstTitle}</h2><p>${guide.sun} ${guide.aries}</p></section>
-      <section><h2>${guide.learnTitle}</h2><ol>${guide.steps.map(step=>`<li>${step}</li>`).join('')}</ol>
-        <h2>${guide.laterTitle}</h2><p>${guide.later}</p></section>
+      <section><h2>${g.chart}</h2><dl class="chart-parts">
+        <dt>${g.planetLabel}</dt><dd>${g.planets.join(', ')}.</dd>
+        <dt>${g.signLabel}</dt><dd>${g.signText}</dd>
+        <dt>${g.aspectLabel}</dt><dd>${g.aspectText} ${g.aspects}</dd>
+      </dl><p class="birth-note">${g.birth}</p></section>
+      <section><h2>${g.course}</h2><p>${g.courseText}</p><p>${g.order}</p>
+        <h2>${g.startReason}</h2><p>${g.reason}</p></section>
     </div>
-    <p class="home-availability">${guide.available}</p>
-    <div class="home-actions">
-      <button onclick="go(1)">${t.start}</button>
-      <button class="atlas" onclick="go(4)"><svg class="book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5Q7 2 2 4v15q5-2 10 1 5-3 10-1V4q-5-2-10 1v15"/></svg> ${t.atlas}</button>
+    <section class="home-closing text-surface"><h2>${g.how}</h2>
+      <ol>${g.steps.map(step=>`<li>${step}</li>`).join('')}</ol>
+      <p>${g.available}</p>
+    </section>
+  </section>`;
+}
+
+function mapButtons(group,names){
+  return names.map((name,i)=>`<button type="button" class="map-topic ${group==='element'? 'e'+i:''}" data-group="${group}" data-index="${i}" aria-haspopup="dialog" aria-controls="map-lesson" aria-pressed="false" onclick="showMapLesson(this)">${group==='element'? `<span aria-hidden="true">${elementGlyphs[i]}</span> `:''}${name}</button>`).join('');
+}
+
+function renderMap(t){
+  const g=worldGuide[lang];
+  const replay=lang==='ru'?'Повторить вступление':'Replay intro';
+  return `<h2 tabindex="-1" id="story-title">${t.map}</h2>
+    <div class="art-map" id="wheel">${artWheel()}<button id="map-aries" class="map-aries" type="button" title="${t.enter}" aria-label="${t.enter}" onclick="enter()"></button></div>
+    <div class="map-teaching text-surface">
+      <p>${t.intro}</p><p>${g.mapHelp}</p>
+      <div class="map-topic-groups">
+        <section><h3>${g.groupElements}</h3><div>${mapButtons('element',elementNames[lang])}</div></section>
+        <section><h3>${g.groupModes}</h3><div>${mapButtons('mode',g.modes)}</div></section>
+      </div>
+      <button id="map-reset" type="button" class="map-topic" onclick="selected=null;highlightMap()" hidden>${g.reset}</button>
     </div>
+    <dialog id="map-lesson" aria-labelledby="map-lesson-title" aria-describedby="map-lesson-text">
+      <h3 id="map-lesson-title"></h3><p id="map-lesson-text"></p><p id="map-lesson-signs"></p>
+      <form method="dialog"><button autofocus>${g.close}</button></form>
+    </dialog>
+    <div class="actions"><button onclick="go(0)">${t.back}</button><button id="replay" onclick="replayIntro()">${replay}</button><button id="enter" class="primary" onclick="enter()">${t.enter} ♈&#xfe0e;</button></div>`;
+}
+
+function highlightMap(){
+  document.getElementById('map-reset').hidden=!selected;
+  const matches=(sign)=>selected&&(sign%(selected.group==='element'?4:3)===selected.index);
+  document.querySelectorAll('.sign-label').forEach((label,sign)=>{
+    label.classList.toggle('dim',Boolean(selected&&!matches(sign)));
+    label.classList.toggle('lit',Boolean(matches(sign)));
+  });
+  document.querySelectorAll('.map-topic').forEach(button=>{
+    button.setAttribute('aria-pressed',String(Boolean(selected&&button.dataset.group===selected.group&&Number(button.dataset.index)===selected.index)));
+  });
+}
+
+function showMapLesson(button){
+  const g=worldGuide[lang];
+  const group=button.dataset.group,index=Number(button.dataset.index);
+  const isElement=group==='element';
+  selected={group,index};
+  highlightMap();
+  document.getElementById('map-lesson-title').textContent=(isElement?elementNames[lang]:g.modes)[index];
+  document.getElementById('map-lesson-text').textContent=(isElement?g.elementNotes:g.modeNotes)[index];
+  const names=data[lang].names.filter((_,sign)=>sign%(isElement?4:3)===index);
+  document.getElementById('map-lesson-signs').textContent=`${g.includes} · ${names.join(', ')}`;
+  document.getElementById('map-lesson').showModal();
+}
+
+function renderAtlas(t){
+  const g=worldGuide[lang];
+  const cards=t.names.map((name,i)=>`<li class="atlas-card e${i%4}">
+    <span class="atlas-glyph" aria-hidden="true">${zodiacGlyphs[i]}&#xfe0e;</span>
+    <h3>${name}</h3><p>${elementNames[lang][i%4]} · ${g.modes[i%3]}</p>
+    ${i===0?`<button class="primary" onclick="go(2)">${t.enter}</button>`:`<span class="atlas-status">${g.later}</span>`}
+  </li>`).join('');
+  return `<section class="kingdom-atlas" aria-labelledby="story-title">
+    <div class="atlas-heading text-surface"><h2 tabindex="-1" id="story-title">${t.atlas}</h2><p>${g.atlasIntro}</p></div>
+    <ol class="atlas-cards">${cards}</ol>
+    <div class="actions"><button onclick="go(0)">${t.home}</button><button onclick="go(1)">${g.toMap}</button></div>
   </section>`;
 }
 
@@ -159,6 +300,7 @@ function renderEpisode(t){
       <a href="sun-in-aries.mp4">${text.download}</a>
     </video>
     <p class="episode-language">${text.audioLanguage}</p>
+    <div class="episode-ending" id="episode-ending" hidden><p>${worldGuide[lang].ending}</p></div>
     <p class="video-error" id="episode-error" role="status" hidden>${text.broken} <a href="sun-in-aries.mp4">${text.download}</a></p>
     <div class="actions"><button onclick="go(2)">${t.back}</button><button onclick="go(0)">${t.home}</button></div>
     <details class="episode-details"><summary>${text.details}</summary>
@@ -193,10 +335,14 @@ function initEpisode(){
     video.addEventListener(event,()=>updateEpisodeSound(video));
   }
   function showError(){document.getElementById('episode-error').hidden=false}
+  const ending=document.getElementById('episode-ending');
+  video.addEventListener('ended',()=>{ending.hidden=false});
+  video.addEventListener('play',()=>{ending.hidden=true});
+  video.addEventListener('seeking',()=>{if(!video.ended)ending.hidden=true});
   video.addEventListener('error',showError);
   video.querySelector('source').addEventListener('error',showError);
   applyEpisodeSettings();
-}function render(){const t=data[lang];document.documentElement.lang=lang;for(const [id,ru,en] of [['sound','Звук и музыка — позже','Sound and music — coming later'],['captions','Субтитры — позже','Captions — coming later'],['full','Полноэкранный режим','Fullscreen']]){const b=document.getElementById(id);b.title=lang==='ru'?ru:en;b.setAttribute('aria-label',b.title)}for(const l of ['ru','en'])document.getElementById(l).setAttribute('aria-pressed',String(l===lang));document.body.classList.toggle('home-screen',page===0);document.body.classList.toggle('map-screen',page===1);document.body.classList.toggle('aries-screen',page===2);document.body.classList.toggle('episode-screen',page===3);let h='';if(page===0)h=renderHome(t);if(page===1)h=`<h2>${t.map}</h2><div class="art-map" id="wheel">${artWheel()}<button id="map-aries" class="map-aries" type="button" title="${t.enter}" aria-label="${t.enter}" onclick="enter()"></button></div><p>${t.intro}</p><div class="element-key">${elements()}</div><div class="actions"><button onclick="go(0)">${t.back}</button><button id="replay" onclick="replayIntro()">${lang==='ru'?'Повторить вступление':'Replay intro'}</button><button id="enter" class="primary" onclick="enter()">${t.enter} ♈&#xfe0e;</button></div>`;if(page===2){
+}function render(){const t=data[lang];document.documentElement.lang=lang;for(const [id,ru,en] of [['sound','Звук и музыка — позже','Sound and music — coming later'],['captions','Субтитры — позже','Captions — coming later'],['full','Полноэкранный режим','Fullscreen']]){const b=document.getElementById(id);b.title=lang==='ru'?ru:en;b.setAttribute('aria-label',b.title)}for(const l of ['ru','en'])document.getElementById(l).setAttribute('aria-pressed',String(l===lang));document.body.classList.toggle('home-screen',page===0);document.body.classList.toggle('map-screen',page===1);document.body.classList.toggle('aries-screen',page===2);document.body.classList.toggle('episode-screen',page===3);document.body.classList.toggle('atlas-screen',page===4);let h='';if(page===0)h=renderHome(t);if(page===1)h=renderMap(t);if(page===2){
   const text=episodeText[lang];
   h=`<h2 tabindex="-1" id="story-title">${t.kingdom}</h2>
     <img class="kingdom-art" src="aries-kingdom.jpg" alt="${t.kingdom}">
@@ -208,4 +354,4 @@ function initEpisode(){
     </section>
     <div class="actions"><button onclick="go(1)">${t.back}</button><button class="primary" onclick="go(3)">${t.next}</button></div>`;
 }
-if(page===3)h=renderEpisode(t);if(page===4)h=`<h2>${t.atlas}</h2><div class="wheel">${wheel()}</div><div class="atlas-grid">${t.names.map((n,i)=>i===0?`<div><button onclick="go(2)">${n}</button></div>`:`<div>${n}<p class="muted">${t.soon}</p></div>`).join('')}</div><div class="actions"><button onclick="go(0)">${t.home}</button></div>`;app.innerHTML=h+`<p class="muted">${t.note}</p>`;updateControls();if(page===3)initEpisode();if(page===1){introRunning=false;const old=selected;selected=-1;if(old!==-1)selectElement(old);if(!seen)replayIntro()}}render();const fit=()=>{const m=document.querySelector('.art-map');if(!m)return;const a=document.getElementById('app');const others=[...a.children].filter(e=>e!==m&&getComputedStyle(e).display!=='none');const cs=getComputedStyle(a);const available=a.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-others.reduce((n,e)=>n+e.getBoundingClientRect().height,0)-parseFloat(cs.gap)*others.length;const w=Math.max(0,Math.min(a.clientWidth-24,available*1648/928));m.style.flex='none';m.style.width=w+'px';m.style.height=w*928/1648+'px'};new ResizeObserver(fit).observe(app);new MutationObserver(fit).observe(app,{childList:true});fit();</script></body></html>
+if(page===3)h=renderEpisode(t);if(page===4)h=renderAtlas(t);app.innerHTML=h+`<p class="muted">${t.note}</p>`;updateControls();if(page===3)initEpisode();if(page===1){introRunning=false;highlightMap();if(!seen)replayIntro()}}render();</script></body></html>
